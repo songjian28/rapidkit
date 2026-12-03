@@ -3,5 +3,5 @@
   "private": true,
   "type": "module",
   "scripts": {"test:admin": "node --experimental-vm-modules tests/admin_ui.mjs", "test:resource": "node tests/admin_resource.mjs"},
-  "devDependencies": {"jsdom": "^26.1.0"}
+  "devDependencies": {"jsdom": "^31.0.1"}
 }
