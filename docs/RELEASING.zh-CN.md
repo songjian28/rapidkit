@@ -186,10 +186,9 @@ uv sync --locked --group release
 
 如果上传只完成了一部分文件，先核对线上文件和 SHA-256，再决定只补传缺失文件；不要把重新构建后内容不同的文件当作同一个已发布文件重传。
 
-## 首次正式上传前仍需完成
+## 发布后核验
 
-- PyPI 账号及正式 Token，或 GitHub Trusted Publisher 与 `pypi` 环境配置。
-- 在目标发布入口确认发行名可用。
-- 实际上传后核对 PyPI 页面与从索引全新安装结果。
+- 确认 [PyPI 项目页](https://pypi.org/project/rapidkit-orm/)已显示目标版本及 wheel、sdist 文件。
+- 从 PyPI 全新安装并检查 CLI 版本：`uvx --from 'rapidkit-orm==0.1.1' rapidkit --version`。
 
 构建、验包与干运行不会替代这些步骤，也不会自动公开你的项目。
