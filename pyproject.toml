@@ -3,8 +3,8 @@ requires = ["hatchling>=1.27,<2"]
 build-backend = "hatchling.build"
 
 [project]
-name = "rapidkit"
-version = "0.1.0"
+name = "rapidkit-orm"
+version = "0.1.1"
 description = "FastAPI + SQLModel application foundation"
 readme = "docs/PYPI_README.md"
 requires-python = ">=3.12"

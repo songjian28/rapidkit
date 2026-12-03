@@ -19,9 +19,9 @@ RapidKit 是基于 **FastAPI + SQLModel** 的异步 Python 应用开发底座，
 以下命令使用 Linux Bash，需预先安装 uv。命令中的包名、版本以实际发布为准。
 
 ```bash
-uvx --from 'rapidkit==0.1.0' rapidkit new ./my-service
+uvx --from 'rapidkit-orm==0.1.1' rapidkit new ./my-service
 cd my-service
-uv add 'rapidkit==0.1.0'
+uv add 'rapidkit-orm==0.1.1'
 cp .env.example .env
 
 # 生成并检查当前项目的初始迁移，再执行升级
@@ -33,16 +33,16 @@ uv run uvicorn app.main:app --host 127.0.0.1 --port 8000
 也可以在已有虚拟环境中通过 pip 安装：
 
 ```bash
-python -m pip install 'rapidkit==0.1.0'
+python -m pip install 'rapidkit-orm==0.1.1'
 ```
 
 ## 可选依赖
 
 ```bash
-uv add 'rapidkit[auth]==0.1.0'            # 仅 JWT
-uv add 'rapidkit[users]==0.1.0'           # 本地用户，已包含 JWT
-uv add 'rapidkit[users,postgres]==0.1.0'  # PostgreSQL + 用户
-uv add 'rapidkit[users,mysql]==0.1.0'     # MySQL + 用户
+uv add 'rapidkit-orm[auth]==0.1.1'            # 仅 JWT
+uv add 'rapidkit-orm[users]==0.1.1'           # 本地用户，已包含 JWT
+uv add 'rapidkit-orm[users,postgres]==0.1.1'  # PostgreSQL + 用户
+uv add 'rapidkit-orm[users,mysql]==0.1.1'     # MySQL + 用户
 ```
 
 安装 extra 只提供依赖，相应功能仍需通过 `RAPIDKIT_*` 配置启用。权限、归属和管理页使用 `users` extra，无需单独的 extra。

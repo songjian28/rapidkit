@@ -22,7 +22,7 @@ def scaffold(target: Path) -> None:
             name = "rapidkit-app"
             version = "0.1.0"
             requires-python = ">=3.12"
-            dependencies = ["rapidkit>=0.1,<0.2"]
+            dependencies = ["rapidkit-orm>=0.1,<0.2"]
         """,
         "app/__init__.py": "",
         "app/main.py": """
@@ -155,7 +155,7 @@ def scaffold(target: Path) -> None:
 
         ## Optional authentication
 
-        Add the JWT extra: `uv add "rapidkit[auth]>=0.1,<0.2"`.
+        Add the JWT extra: `uv add "rapidkit-orm[auth]>=0.1,<0.2"`.
         Set RAPIDKIT_AUTH_ENABLED=true and RAPIDKIT_AUTH_SECRET_KEY in .env.
         Generate a secret with Python's `secrets.token_urlsafe(32)`.
         Do not use the example placeholder as a real secret.
@@ -171,7 +171,7 @@ def scaffold(target: Path) -> None:
 
         ## Optional local users and RBAC
 
-        Add local user dependencies: `uv add "rapidkit[users]>=0.1,<0.2"`.
+        Add local user dependencies: `uv add "rapidkit-orm[users]>=0.1,<0.2"`.
         Set RAPIDKIT_USERS_ENABLED=true (requires AUTH_ENABLED=true).
         Set RAPIDKIT_PERMISSIONS_ENABLED=true to additionally enable role permissions.
         Generate/review a migration if the user tables are not yet present, then upgrade head.

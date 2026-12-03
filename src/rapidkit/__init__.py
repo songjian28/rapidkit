@@ -2,7 +2,7 @@
 
 from importlib.metadata import version
 
-__version__ = version("rapidkit")
+__version__ = version("rapidkit-orm")
 
 from rapidkit.application import create_app
 from rapidkit.config import Settings

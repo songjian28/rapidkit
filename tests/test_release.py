@@ -32,11 +32,15 @@ def test_wheel_excludes_application_only_directories(name):
 
 
 def test_sdist_may_include_public_configuration_and_tests():
-    safe_names(["rapidkit-0.1.0/.env.example", "rapidkit-0.1.0/tests/test_auth.py"])
+    safe_names(["rapidkit_orm-0.1.1/.env.example", "rapidkit_orm-0.1.1/tests/test_auth.py"])
 
 
 def test_release_rejects_mixed_artifacts(tmp_path):
-    for name in ("rapidkit-0.1.0.whl", "rapidkit-0.1.1.whl", "rapidkit-0.1.0.tar.gz"):
+    for name in (
+        "rapidkit_orm-0.1.1.whl",
+        "rapidkit_orm-0.1.2.whl",
+        "rapidkit_orm-0.1.1.tar.gz",
+    ):
         (tmp_path / name).touch()
     with pytest.raises(AssertionError, match="exactly one"):
         distributions(tmp_path)

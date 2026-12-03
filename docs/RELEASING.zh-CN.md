@@ -6,17 +6,17 @@
 
 | 字段 | 内容 |
 |---|---|
-| 首选 PyPI 发行名 | `rapidkit` |
-| 名称不可用时的备选 | `rapidkit-orm`，需改名并重新构建，不能只重命名 wheel 文件 |
+| PyPI 发行名 | `rapidkit-orm` |
 | Python 导入名 / CLI 名 | `rapidkit` |
-| 首个版本 | `0.1.0` |
+| 首个正式版本 | `0.1.1` |
+| `0.1.0` | 发布准备未完成，未上传；标签保留 |
 | 作者 | `songjian` |
 | 许可证 | MIT，见根目录 LICENSE |
 | Python | >=3.12；CI 配置覆盖 3.12、3.13、3.14 |
 | 代码仓库 | [songjian28/rapidkit](https://github.com/songjian28/rapidkit) |
-| PyPI 项目页 | [pypi.org/project/rapidkit](https://pypi.org/project/rapidkit/)；首次上传前项目页可能尚不可用 |
+| PyPI 项目页 | [pypi.org/project/rapidkit-orm](https://pypi.org/project/rapidkit-orm/) |
 
-PyPI JSON 查询返回 404 只能说明未查到现有公开项目，不能预先保证名称可注册。正式上传可能因为名称保留或其他注册规则被拒绝。若需要改为 `rapidkit-orm`，同步修改 pyproject 的发行名、核心 `__version__` 元数据查询名、生成器中的发行依赖名、文档和相关检查；导入语句及 CLI 仍可保持 `rapidkit`。完成后重新锁定、构建和安装验证。
+`rapidkit-orm` 是 PyPI 发行名；Python 模块、导入名和 CLI 仍为 `rapidkit`。`rapidkit.__version__` 从 `rapidkit-orm` 的发行元数据读取，生成器也依赖 `rapidkit-orm`。
 
 ## 已提供的维护文件
 
@@ -50,7 +50,7 @@ npm run test:resource
 为每个版本使用独立产物目录，避免把旧版本一起上传：
 
 ```bash
-release_dir="dist/release-0.1.0"
+release_dir="dist/release-0.1.1"
 uv build --out-dir "$release_dir"
 uv run twine check --strict "$release_dir"/*
 uv run python scripts/release.py artifacts --dist "$release_dir" --output release-report.json
@@ -102,7 +102,7 @@ unset UV_PUBLISH_TOKEN
 上传命令执行成功后，核对项目页面和文件 SHA-256。不要用旧环境中的导入成功来判断发布成功，应在独立目录重新从 PyPI 安装发行版本验证。
 
 ```bash
-uvx --from 'rapidkit==0.1.0' rapidkit --version
+uvx --from 'rapidkit-orm==0.1.1' rapidkit --version
 ```
 
 ## GitHub Actions 可信发布
@@ -126,7 +126,7 @@ PyPI 官方支持通过 GitHub Actions OIDC 进行 Trusted Publishing，无需�
 
 | 配置项 | 值 |
 |---|---|
-| PyPI Project Name | `rapidkit`，若改名则使用实际发行名 |
+| PyPI Project Name | `rapidkit-orm` |
 | Repository owner | 实际 GitHub 用户或组织 |
 | Repository name | 实际仓库名 |
 | Workflow name | `release.yml`，不是工作流显示名 Release |
@@ -145,8 +145,8 @@ PyPI 官方支持通过 GitHub Actions OIDC 进行 Trusted Publishing，无需�
 先确保 `pyproject.toml`、CHANGELOG 和文档对应目标版本，并且这些变更已经提交：
 
 ```bash
-git tag -a v0.1.0 -m 'Release 0.1.0'
-git push origin v0.1.0
+git tag -a v0.1.1 -m 'Release 0.1.1'
+git push origin v0.1.1
 ```
 
 推送 `v*` 标签会触发正式 PyPI 发布；工作流核对标签必须等于 `v` 加 pyproject.version。也可手动选择已存在的版本标签并把 target 设为 `pypi`。正式发布不允许从普通分支手动触发上传。

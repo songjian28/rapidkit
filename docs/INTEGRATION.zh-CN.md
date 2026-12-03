@@ -1,6 +1,6 @@
 # RapidKit 接入与使用指南
 
-适用于 RapidKit **0.1.0**，根据当前实现编写，按 **PyPI 发布后的安装方式**说明。命令以 **Linux Bash** 和 `uv` 为例，要求 Python **3.12+**；HTTP 调用示例另外使用 `curl` 和 `jq`。本文以发行名 `rapidkit`、版本 `0.1.0` 为例，请按实际发布名称和版本替换；使用前请确认该版本已在 PyPI 发布。使用者无需下载源码仓库或手动获取 wheel。源码和问题反馈见 [GitHub 仓库](https://github.com/songjian28/rapidkit)。
+适用于 RapidKit **0.1.1**，根据当前实现编写，按 **PyPI 发布后的安装方式**说明。命令以 **Linux Bash** 和 `uv` 为例，要求 Python **3.12+**；HTTP 调用示例另外使用 `curl` 和 `jq`。本文以发行名 `rapidkit-orm`、版本 `0.1.1` 为例，请按实际发布名称和版本替换；使用前请确认该版本已在 PyPI 发布。Python 导入名和 CLI 仍为 `rapidkit`。使用者无需下载源码仓库或手动获取 wheel。源码和问题反馈见 [GitHub 仓库](https://github.com/songjian28/rapidkit)。
 
 配套文件：[完整笔记示例](examples/notes_main.py)。它包含模型、输入输出 Schema、CRUD、事务内任务投递、异步摘要处理和可选管理页配置，可复制到新项目后运行。
 
@@ -66,15 +66,15 @@ RapidKit 在 FastAPI、SQLModel、SQLAlchemy 之上提供可复用能力。业�
 已安装 `uv` 后，在你的工作目录执行。`uvx` 会在隔离的工具环境中从 PyPI 获取指定版本的生成器：
 
 ```bash
-uvx --from 'rapidkit==0.1.0' rapidkit new ./my-service
+uvx --from 'rapidkit-orm==0.1.1' rapidkit new ./my-service
 cd ./my-service
-uv add 'rapidkit[users]==0.1.0'
+uv add 'rapidkit-orm[users]==0.1.1'
 cp .env.example .env
 ```
 
 完整示例使用本地用户功能，因此安装 `users` extra，它已包含 JWT 与密码哈希依赖。`uv add` 会把版本和 extras 写入项目依赖，创建或更新 `uv.lock`，并同步虚拟环境。后续统一使用 `uv run ...`，无需激活虚拟环境，也无需 `--no-project`。
 
-只需要基础数据库、Repository 和任务能力时，使用 `uv add 'rapidkit==0.1.0'`。只生成最小应用后，也可以直接 `uv sync`，此时使用生成器的基础依赖范围 `rapidkit>=0.1,<0.2`。
+只需要基础数据库、Repository 和任务能力时，使用 `uv add 'rapidkit-orm==0.1.1'`。只生成最小应用后，也可以直接 `uv sync`，此时使用生成器的基础依赖范围 `rapidkit-orm>=0.1,<0.2`。
 
 完整示例项目的依赖配置形如：
 
@@ -83,7 +83,7 @@ cp .env.example .env
 name = "my-service"
 version = "0.1.0"
 requires-python = ">=3.12"
-dependencies = ["rapidkit[users]==0.1.0"]
+dependencies = ["rapidkit-orm[users]==0.1.1"]
 ```
 
 PyPI 接入不需要 `tool.uv.sources` 的本地路径配置。如果项目由源码开发环境生成，先移除其中 RapidKit 的本地 editable 来源，再执行 `uv add` 或 `uv sync`，避免继续依赖开发者的源码目录。
@@ -94,16 +94,16 @@ PyPI 接入不需要 `tool.uv.sources` 的本地路径配置。如果项目由�
 
 ```bash
 # 仅 JWT
-uv add 'rapidkit[auth]==0.1.0'
+uv add 'rapidkit-orm[auth]==0.1.1'
 
 # 本地用户、密码登录；也支持权限、归属和管理页功能
-uv add 'rapidkit[users]==0.1.0'
+uv add 'rapidkit-orm[users]==0.1.1'
 
 # PostgreSQL + 本地用户
-uv add 'rapidkit[users,postgres]==0.1.0'
+uv add 'rapidkit-orm[users,postgres]==0.1.1'
 
 # MySQL + 本地用户
-uv add 'rapidkit[users,mysql]==0.1.0'
+uv add 'rapidkit-orm[users,mysql]==0.1.1'
 ```
 
 没有独立的 `admin`、`permissions` 或 `ownership` extra；这些功能使用 `users` extra 和对应配置开关。SQLite 异步驱动已包含在基础依赖中。
@@ -113,7 +113,7 @@ uv add 'rapidkit[users,mysql]==0.1.0'
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install 'rapidkit[users]==0.1.0'
+python -m pip install 'rapidkit-orm[users]==0.1.1'
 ```
 
 这种方式下，后文的 `uv run alembic`、`uv run uvicorn`、`uv run rapidkit`、`uv run python` 分别替换为激活环境中的 `alembic`、`uvicorn`、`rapidkit`、`python`。pip 安装不会替你维护项目依赖和锁文件，需按团队约定记录版本。
@@ -147,9 +147,9 @@ my-service/
 uv sync --locked
 ```
 
-本文用 `==0.1.0` 固定接入版本。后续升级时，把依赖中的版本改为目标发布版本并保留所需 extras，例如通过 `uv add 'rapidkit[users]==目标版本'` 更新；其中“目标版本”需替换为实际版本号。然后检查兼容性、生成并审查必要迁移、运行项目测试，再部署。
+本文用 `==0.1.1` 固定接入版本。后续升级时，把依赖中的版本改为目标发布版本并保留所需 extras，例如通过 `uv add 'rapidkit-orm[users]==目标版本'` 更新；其中“目标版本”需替换为实际版本号。然后检查兼容性、生成并审查必要迁移、运行项目测试，再部署。
 
-如果业务项目选择 `rapidkit[users]>=0.1,<0.2` 这样的范围依赖，可通过 `uv lock --upgrade-package rapidkit` 在范围内更新锁文件，再执行 `uv sync --locked`。仅运行 `uv sync` 不意味着主动升级已锁定的包。生成器工具版本与业务运行版本分别管理，建议使用同一发布版本。
+如果业务项目选择 `rapidkit-orm[users]>=0.1,<0.2` 这样的范围依赖，可通过 `uv lock --upgrade-package rapidkit-orm` 在范围内更新锁文件，再执行 `uv sync --locked`。仅运行 `uv sync` 不意味着主动升级已锁定的包。生成器工具版本与业务运行版本分别管理，建议使用同一发布版本。
 
 ## 3. 完整示例接入流程
 

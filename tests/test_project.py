@@ -106,7 +106,7 @@ def test_generated_project_migrates_and_runs_worker(tmp_path):
         encoding="utf-8",
     )
     assert (target / "app/main.py").is_file()
-    assert f"rapidkit>={__version__}" in (target / "pyproject.toml").read_text(encoding="utf-8")
+    assert f"rapidkit-orm>={__version__}" in (target / "pyproject.toml").read_text(encoding="utf-8")
     with pytest.raises(ValueError):
         scaffold(target)
     env = {

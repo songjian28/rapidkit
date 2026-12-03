@@ -1181,8 +1181,8 @@ wheels = [
 ]
 
 [[package]]
-name = "rapidkit"
-version = "0.1.0"
+name = "rapidkit-orm"
+version = "0.1.1"
 source = { editable = "." }
 dependencies = [
     { name = "aiosqlite" },

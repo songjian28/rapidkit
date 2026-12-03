@@ -854,12 +854,12 @@ uv run rapidkit new ./my-project
 
 生成包含应用入口、配置示例、任务注册入口、迁移环境及启动说明的最小项目；非空目录会被拒绝，避免覆盖文件。完整订单示例保留在当前仓库。
 
-对外接入按 PyPI 发布流程说明。以发行名 `rapidkit`、版本 `0.1.0` 为例，发布后可以在 Linux Bash 中执行：
+对外接入按 PyPI 发布流程说明。以发行名 `rapidkit-orm`、版本 `0.1.1` 为例，发布后可以在 Linux Bash 中执行：
 
 ```bash
-uvx --from 'rapidkit==0.1.0' rapidkit new ./my-service
+uvx --from 'rapidkit-orm==0.1.1' rapidkit new ./my-service
 cd ./my-service
-uv add 'rapidkit[users]==0.1.0'
+uv add 'rapidkit-orm[users]==0.1.1'
 cp .env.example .env
 ```
 
