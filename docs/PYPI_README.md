@@ -111,4 +111,8 @@ PY
 
 ## 作者与许可证
 
-作者：songjian。许可证：MIT。代码仓库地址将在确定后加入发行元数据。
+作者：songjian。许可证：MIT。
+
+- [代码仓库](https://github.com/songjian28/rapidkit)
+- [问题反馈](https://github.com/songjian28/rapidkit/issues)
+- [更新记录](https://github.com/songjian28/rapidkit/blob/main/CHANGELOG.md)

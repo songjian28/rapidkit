@@ -1,6 +1,6 @@
 # RapidKit 接入与使用指南
 
-适用于 RapidKit **0.1.0**，根据当前实现编写，按 **PyPI 发布后的安装方式**说明。命令以 **Linux Bash** 和 `uv` 为例，要求 Python **3.12+**；HTTP 调用示例另外使用 `curl` 和 `jq`。本文以发行名 `rapidkit`、版本 `0.1.0` 为例，请按实际发布名称和版本替换；本文不代表该名称和版本已经在 PyPI 发布。使用者无需下载源码仓库或手动获取 wheel。
+适用于 RapidKit **0.1.0**，根据当前实现编写，按 **PyPI 发布后的安装方式**说明。命令以 **Linux Bash** 和 `uv` 为例，要求 Python **3.12+**；HTTP 调用示例另外使用 `curl` 和 `jq`。本文以发行名 `rapidkit`、版本 `0.1.0` 为例，请按实际发布名称和版本替换。使用者无需下载源码仓库或手动获取 wheel。源码和问题反馈见 [GitHub 仓库](https://github.com/songjian28/rapidkit)。
 
 配套文件：[完整笔记示例](examples/notes_main.py)。它包含模型、输入输出 Schema、CRUD、事务内任务投递、异步摘要处理和可选管理页配置，可复制到新项目后运行。
 

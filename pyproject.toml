@@ -30,6 +30,11 @@ dependencies = [
   "pydantic-settings>=2.7,<3", "alembic>=1.14,<2",
 ]
 
+[project.urls]
+Source = "https://github.com/songjian28/rapidkit"
+Issues = "https://github.com/songjian28/rapidkit/issues"
+Changelog = "https://github.com/songjian28/rapidkit/blob/main/CHANGELOG.md"
+
 [project.optional-dependencies]
 postgres = ["asyncpg>=0.30,<1"]
 mysql = ["aiomysql>=0.2,<1"]

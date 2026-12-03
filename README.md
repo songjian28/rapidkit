@@ -8,6 +8,8 @@
 
 维护者参考 **[发布与迭代维护](docs/RELEASING.zh-CN.md)**、[CHANGELOG](CHANGELOG.md) 和 [贡献约定](CONTRIBUTING.md)。作者 songjian，采用 MIT 许可证。
 
+项目仓库：[songjian28/rapidkit](https://github.com/songjian28/rapidkit)。
+
 依赖方向为 `app → rapidkit`。`src/rapidkit` 不导入示例 `app`，构建的 wheel 也不包含 `app/`。业务模型、接口、任务处理器、业务迁移和管理页面配置由应用自己提供；核心包可以独立创建 FastAPI 应用，新项目也可以使用其他 Python 包名。CLI 默认的 `app.tasks:registry` 是生成项目的命名约定，可通过 Worker 的 `--registry` 参数替换。
 
 ## 快速启动（Windows PowerShell）

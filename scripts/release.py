@@ -146,7 +146,7 @@ from httpx import ASGITransport, AsyncClient
 from rapidkit import Settings, create_app
 from rapidkit.cli import scaffold
 
-assert Path(rapidkit.__file__).is_relative_to(Path.cwd() / "venv")
+assert Path(rapidkit.__file__).resolve().is_relative_to((Path.cwd() / "venv").resolve())
 assert files("rapidkit").joinpath("docs/INTEGRATION.zh-CN.md").read_bytes()
 assert files("rapidkit").joinpath("admin/static/app.js").read_bytes()
 scaffold(Path("generated"))

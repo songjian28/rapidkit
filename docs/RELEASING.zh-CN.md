@@ -13,8 +13,8 @@
 | 作者 | `songjian` |
 | 许可证 | MIT，见根目录 LICENSE |
 | Python | >=3.12；CI 配置覆盖 3.12、3.13、3.14 |
-| 代码仓库 | 待确定；没有写入虚构的项目 URL |
-| 发布状态 | 本地构建与验证不代表已上传；以 PyPI 上传结果及项目页面为准 |
+| 代码仓库 | [songjian28/rapidkit](https://github.com/songjian28/rapidkit) |
+| PyPI 项目页 | [pypi.org/project/rapidkit](https://pypi.org/project/rapidkit/)；发行状态和文件以项目页为准 |
 
 PyPI JSON 查询返回 404 只能说明未查到现有公开项目，不能预先保证名称可注册。正式上传可能因为名称保留或其他注册规则被拒绝。若需要改为 `rapidkit-orm`，同步修改 pyproject 的发行名、核心 `__version__` 元数据查询名、生成器中的发行依赖名、文档和相关检查；导入语句及 CLI 仍可保持 `rapidkit`。完成后重新锁定、构建和安装验证。
 
@@ -69,9 +69,9 @@ sdist 保留公开示例、测试和迁移，方便贡献者复现；wheel 只�
 
 `release-report.json` 包含文件名、大小、SHA-256 和 `uploaded: false`，表示“本地待发布产物”。它不会自动变成上传凭证；发布完成后应保留发布日志及 PyPI 返回的文件记录。
 
-## 仓库尚未确定时：本地发布
+## 本地 Token 发布（备选）
 
-可以先使用本机交互输入的 PyPI API Token 发布，不要求先创建 GitHub 仓库。不要把 Token 写入项目文件、命令参数或聊天。
+也可以使用本机交互输入的 PyPI API Token 发布。不要把 Token 写入项目文件、命令参数或聊天。
 
 先在 [PyPI 账户设置](https://pypi.org/manage/account/) 完成账号验证及需要的认证设置，并创建可用于首次创建项目的 API Token。首次项目发布成功后，再为后续本地发布建立项目范围的 Token，或切换可信发布。
 
@@ -105,28 +105,17 @@ unset UV_PUBLISH_TOKEN
 uvx --from 'rapidkit==0.1.0' rapidkit --version
 ```
 
-## 仓库确定后：GitHub Actions 可信发布
+## GitHub Actions 可信发布
 
 PyPI 官方支持通过 GitHub Actions OIDC 进行 Trusted Publishing，无需在仓库中保存长期 PyPI Token。首次项目可使用 pending publisher。配置步骤依据 [创建可信发布项目](https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/) 和 [可信发布工作流说明](https://docs.pypi.org/trusted-publishers/using-a-publisher/)。
 
-### 1. 设置仓库与项目链接
+项目链接已配置在 `pyproject.toml` 的 `[project.urls]`，指向 [songjian28/rapidkit](https://github.com/songjian28/rapidkit)。发布前确认改动已提交到该仓库，并且默认分支包含 `.github/workflows/release.yml`。
 
-代码仓库确定后，在 pyproject 加入真实链接，例如：
-
-```toml
-[project.urls]
-Source = "https://github.com/实际账号/实际仓库"
-Issues = "https://github.com/实际账号/实际仓库/issues"
-Changelog = "https://github.com/实际账号/实际仓库/blob/main/CHANGELOG.md"
-```
-
-替换示意链接后再提交。当前目录还没有初始化 Git 仓库，可在确定发布内容后执行 `git init`，再添加你自己的远端；不要提交本地数据库、虚拟环境或凭据。
-
-### 2. 在 GitHub 创建环境
+### 1. 在 GitHub 创建环境
 
 为仓库创建 `testpypi` 和 `pypi` 两个 GitHub Environments。可以为正式环境配置维护者审批和标签规则，以符合团队自己的发布流程。
 
-### 3. 在 PyPI / TestPyPI 配置发布者
+### 2. 在 PyPI / TestPyPI 配置发布者
 
 首次项目分别进入：
 
@@ -145,13 +134,13 @@ Changelog = "https://github.com/实际账号/实际仓库/blob/main/CHANGELOG.md
 
 项目已存在时，从项目管理页添加 Trusted Publisher。填写的 owner、repo、workflow 和 environment 必须与工作流一致。发布任务已单独授予 `id-token: write`，测试和构建任务没有上传授权。
 
-### 4. 首先验证 TestPyPI
+### 3. 首先验证 TestPyPI
 
 把工作流提交到默认分支后，打开 GitHub Actions → Release → Run workflow，选择要验证的 ref，target 选 `testpypi`。
 
 工作流先运行 CI，构建、检查并保存产物，再把同一份已验证文件交给发布任务。发布报告作为独立 artifact 保存，不会误传给 PyPI。这个远程流程需仓库和发布者配置完成后才能实际验证。
 
-### 5. 正式发布
+### 4. 正式发布
 
 先确保 `pyproject.toml`、CHANGELOG 和文档对应目标版本，并且这些变更已经提交：
 
@@ -197,11 +186,10 @@ uv sync --locked --group release
 
 如果上传只完成了一部分文件，先核对线上文件和 SHA-256，再决定只补传缺失文件；不要把重新构建后内容不同的文件当作同一个已发布文件重传。
 
-## 本次正式上传前仍需完成
+## 发布前检查
 
-- PyPI 账号及正式 Token，或确定仓库后配置 Trusted Publisher。
-- 若采用 GitHub 发布：建立仓库、添加真实项目 URL、提交工作流并配置环境。
-- 在目标发布入口确认发行名可用。
-- 实际上传后核对 PyPI 页面与从索引全新安装结果。
+- 确认 PyPI 账号及上传权限，或 GitHub Trusted Publisher 与 `pypi` 环境配置正确。
+- 首次创建项目时，在目标发布入口确认发行名可用。
+- 发布后核对 PyPI 页面与从索引全新安装结果。
 
 构建、验包与干运行不会替代这些步骤，也不会自动公开你的项目。
