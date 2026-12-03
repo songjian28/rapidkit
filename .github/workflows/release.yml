@@ -1,0 +1,85 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Package index
+        type: choice
+        options: [testpypi, pypi]
+        default: testpypi
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}-${{ inputs.target || 'pypi' }}
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    uses: ./.github/workflows/ci.yml
+
+  build:
+    needs: checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: '0.13.8'
+      - run: uv sync --locked --group release
+      - name: Match release tag and package version
+        env:
+          TARGET: ${{ inputs.target || 'pypi' }}
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          if [ "$TARGET" = pypi ] && [ "$REF_TYPE" != tag ]; then
+            echo 'Production publishing requires selecting a version tag.'
+            exit 1
+          fi
+          if [ "$REF_TYPE" = tag ]; then
+            uv run --no-sync python scripts/release.py check --tag "$REF_NAME"
+          else
+            uv run --no-sync python scripts/release.py check
+          fi
+      - run: uv build
+      - run: uv run --no-sync twine check --strict dist/*
+      - run: uv run --no-sync python scripts/release.py artifacts --output release-report.json
+      - run: uv run --no-sync python scripts/release.py smoke
+      - uses: actions/upload-artifact@v4
+        with:
+          name: distributions
+          path: dist/*
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-report
+          path: release-report.json
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: ${{ inputs.target || 'pypi' }}
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: distributions
+          path: dist
+      - name: Publish validated artifacts with OIDC
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          repository-url: ${{ inputs.target == 'testpypi' && 'https://test.pypi.org/legacy/' || 'https://upload.pypi.org/legacy/' }}
