@@ -56,12 +56,12 @@ jobs:
       - run: uv run --no-sync twine check --strict dist/*
       - run: uv run --no-sync python scripts/release.py artifacts --output release-report.json
       - run: uv run --no-sync python scripts/release.py smoke
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: distributions
           path: dist/*
           if-no-files-found: error
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: release-report
           path: release-report.json
