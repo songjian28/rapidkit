@@ -14,7 +14,7 @@
 | 许可证 | MIT，见根目录 LICENSE |
 | Python | >=3.12；CI 配置覆盖 3.12、3.13、3.14 |
 | 代码仓库 | [songjian28/rapidkit](https://github.com/songjian28/rapidkit) |
-| PyPI 项目页 | [pypi.org/project/rapidkit](https://pypi.org/project/rapidkit/)；发行状态和文件以项目页为准 |
+| PyPI 项目页 | [pypi.org/project/rapidkit](https://pypi.org/project/rapidkit/)；首次上传前项目页可能尚不可用 |
 
 PyPI JSON 查询返回 404 只能说明未查到现有公开项目，不能预先保证名称可注册。正式上传可能因为名称保留或其他注册规则被拒绝。若需要改为 `rapidkit-orm`，同步修改 pyproject 的发行名、核心 `__version__` 元数据查询名、生成器中的发行依赖名、文档和相关检查；导入语句及 CLI 仍可保持 `rapidkit`。完成后重新锁定、构建和安装验证。
 
@@ -186,10 +186,10 @@ uv sync --locked --group release
 
 如果上传只完成了一部分文件，先核对线上文件和 SHA-256，再决定只补传缺失文件；不要把重新构建后内容不同的文件当作同一个已发布文件重传。
 
-## 发布前检查
+## 首次正式上传前仍需完成
 
-- 确认 PyPI 账号及上传权限，或 GitHub Trusted Publisher 与 `pypi` 环境配置正确。
-- 首次创建项目时，在目标发布入口确认发行名可用。
-- 发布后核对 PyPI 页面与从索引全新安装结果。
+- PyPI 账号及正式 Token，或 GitHub Trusted Publisher 与 `pypi` 环境配置。
+- 在目标发布入口确认发行名可用。
+- 实际上传后核对 PyPI 页面与从索引全新安装结果。
 
 构建、验包与干运行不会替代这些步骤，也不会自动公开你的项目。
